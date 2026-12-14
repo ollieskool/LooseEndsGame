@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15171f">
+  <meta name="description" content="A deduction game in eight letters about Philip K. Dick’s VALIS trilogy. Choose true predicates and defend a reading of each scene.">
+  <title>Loose Ends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <h1><canvas id="logo" width="99" height="15" role="img" aria-label="Loose Ends">Loose Ends</canvas></h1>
+      <div class="paranoia-panel" id="paranoiaPanel">
+        <svg class="eye" aria-hidden="true" viewBox="0 0 27 19">
+          <path fill="var(--red)" d="M8 4h11v1h3v2h2v2h2v2h1v2h-3v2h-3v1h-3v1H9v-1H6v-1H3v-2H0v-2h1V9h2V7h2V5h3z"/>
+          <path fill="var(--pink)" d="M12 0h3v3h-3zM4 1h2v1h1v2H5V3H4zM23 1h-2v1h-1v2h2V3h1zM8 4h11v1h3v2h2v2h2v2h-3v2h-3v1h-2v1H9v-1H7v-1H4v-2H1V9h2V7h2V5h3z"/>
+          <path fill="var(--cream)" d="M10 6h7v1h3v1h2v2h1v1h-2v1h-2v1H8v-1H6v-1H4v-1h1V8h2V7h3z"/>
+          <path fill="var(--ink)" d="M10 5h7v1h1v6h-1v2h-7v-2H9V6h1z"/>
+          <path fill="var(--pink)" d="M12 7h3v1h1v3h-1v1h-3v-1h-1V8h1z"/>
+          <path fill="var(--cream)" d="M11 7h2v2h-2z"/>
+        </svg>
+        <span>Paranoia</span>
+        <span id="paranoiaValue">0 / 8</span>
+        <div class="meter-track" role="meter" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Paranoia">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-pressed="true" aria-label="Sound" title="Toggle sound">
+          <svg viewBox="0 0 18 16" aria-hidden="true">
+            <path fill="var(--teal)" d="M0 5h4V4h1V3h1V2h2V1h1v14H7v-1H6v-1H5v-1H4v-1H0z"/>
+            <path fill="var(--mint)" d="M0 5h4V4h1V3h1V2h2V1h1v2H8v1H7v1H6v2H0z"/>
+            <path fill="var(--blue)" d="M0 9h4v1h2v1h1v1h2v3H7v-1H6v-1H5v-1H4v-1H0z"/>
+            <path class="on" fill="var(--mint)" d="M11 5h2v1h1v4h-1v1h-2V9h1V7h-1zM13 2h2v1h1v1h1v2h1v4h-1v2h-1v1h-1v1h-2v-2h1v-1h1V9h1V7h-1V5h-1V4h-1z"/>
+            <path class="off" fill="var(--scarlet)" d="M11 5h2v1h1v1h1V6h1V5h2v2h-1v1h-1v1h1v1h1v2h-2v-1h-1v-1h-1v1h-1v1h-2v-2h1V9h1V8h-1V7h-1z"/>
+          </svg>
+          <span id="soundLabel">Sound</span>
+        </button>
+        <button class="icon-button" id="helpButton" type="button" aria-label="How to play" title="How to play">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="var(--grain)" d="M2 0h13v16H2v-1H1V1h1z"/>
+            <path fill="var(--gold)" d="M4 0h11v12H4z"/>
+            <path fill="var(--orange)" d="M2 1h1v11H1V2h1z"/>
+            <path fill="var(--cream)" d="M2 0h13v1H2zM3 13h11v2H3z"/>
+            <path fill="var(--ink)" d="M7 2h5v1h1v3h-1v1h-2v1H8V6h2V5h1V4H8v1H6V3h1zM8 9h2v2H8z"/>
+          </svg>
+          <span>Help</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="desk">
+      <canvas class="coffee" id="coffee" width="70" height="63" aria-hidden="true"></canvas>
+      <div class="envelope" aria-hidden="true"></div>
+      <section class="letter" aria-labelledby="caseTitle">
+        <div class="case-heading">
+          <span id="caseCounter"></span>
+          <span id="bookTitle"></span>
+        </div>
+        <h2 id="caseTitle" tabindex="-1"></h2>
+        <p id="letterText"></p>
+      </section>
+
+      <section class="notebook" aria-labelledby="notebookHeading">
+        <div class="rings" aria-hidden="true"></div>
+        <div class="notebook-heading">
+          <h2 id="notebookHeading">True predicates</h2>
+          <span id="selectionCount" aria-live="polite">Choose 3</span>
+        </div>
+        <div class="evidence-grid" id="evidenceGrid"></div>
+      </section>
+
+      <div class="pencil" aria-hidden="true"></div>
+      <section class="typewriter" aria-labelledby="theoryHeading">
+        <div class="paper">
+          <h2 id="theoryHeading">Your theory</h2>
+          <div class="proof-slots" id="proofSlots">
+            <button class="proof-slot" type="button" disabled></button>
+            <button class="proof-slot" type="button" disabled></button>
+            <button class="proof-slot" type="button" disabled></button>
+          </div>
+          <h3>Therefore</h3>
+          <div class="conclusion-list" id="conclusionList"></div>
+          <button class="submit-theory" id="submitTheory" type="button" disabled>
+            Test theory
+            <svg aria-hidden="true" viewBox="0 0 18 13"><path d="M15 0h3v9H6v4H5v-1H4v-1H3v-1H2V9H1V8H0V6h1V5h1V4h1V3h1V2h1V1h1v5h9z"/></svg>
+          </button>
+        </div>
+        <canvas id="machine" width="256" height="124" aria-hidden="true"></canvas>
+      </section>
+
+      <aside class="powers" aria-label="One-use power-ups">
+        <button class="power" id="pinkBeam" type="button" aria-describedby="tipPink">
+          <canvas id="beam" width="36" height="34" aria-hidden="true"></canvas>
+          <span>Pink beam</span>
+          <small id="tipPink">Highlight a clue (+2)</small>
+        </button>
+        <button class="power" id="amphetamine" type="button" aria-describedby="tipSwap">
+          <canvas id="bottle" width="36" height="34" aria-hidden="true"></canvas>
+          <span>Amphetamine</span>
+          <small id="tipSwap">Swap two notes (+1)</small>
+        </button>
+        <button class="power" id="ubik" type="button" aria-describedby="tipUbik">
+          <canvas id="can" width="36" height="34" aria-hidden="true"></canvas>
+          <span>Ubik</span>
+          <small id="tipUbik">Ease paranoia (−2)</small>
+        </button>
+      </aside>
+    </div>
+
+    <div class="feedback" id="feedback" role="status"></div>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <button class="dialog-close" id="closeHelp" type="button" aria-label="Close instructions">×</button>
+    <h2 id="helpTitle">How to play</h2>
+    <p>Eight letters have reached your desk. Each asks about a scene in Philip K. Dick’s <i>VALIS</i> trilogy. The game supplies the questions and replies.</p>
+    <ol>
+      <li>Read the letter. All five predicates are true. When someone reports a vision, the fact is that they report it.</li>
+      <li>Mark three predicates and choose a conclusion. Two of your three must work together to support it. Some letters admit two different arguments.</li>
+      <li>Test your theory. A missing link costs one point of paranoia. An unsupported conclusion costs two. At eight the game ends.</li>
+    </ol>
+    <h3>Once per game</h3>
+    <p><b>Pink beam</b> marks a useful predicate (+2). <b>Amphetamine</b> trades two unmarked notes for reserves (+1). <b>Ubik</b> cuts paranoia by two.</p>
+    <button class="primary-button" id="resumeButton" type="button">Back</button>
+  </dialog>
+
+  <dialog id="resultDialog" aria-labelledby="resultTitle">
+    <p class="kicker" id="resultKicker"></p>
+    <h2 id="resultTitle"></h2>
+    <div id="proofSummary"></div>
+    <p id="resultText"></p>
+    <p class="citation" id="sceneNote"></p>
+    <button class="primary-button" id="resultButton" type="button"></button>
+  </dialog>
+  <noscript>Enable JavaScript to play Loose Ends.</noscript>
+  <script src="cases.js"></script>
+  <script src="scene.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
