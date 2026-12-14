@@ -286,3 +286,4 @@ document.addEventListener("keydown", event => {
   if (!submit.disabled) submit.focus();
 });
 startLetter();
+help.showModal();
